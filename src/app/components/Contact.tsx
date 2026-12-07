@@ -1,68 +1,98 @@
-import { Mail, Phone, MapPin, Github,Linkedin } from "lucide-react";
-
-const contactItems = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "robelguesh21@gmail.com",
-    href: "mailto:robelguesh21@gmail.com",
-    color: "#16a34a",
-    bg: "#f0fdf4",
-    border: "#bbf7d0",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+251 943667642",
-    href: "tel:+251943667642",
-    color: "#3b82f6",
-    bg: "#eff6ff",
-    border: "#bfdbfe",
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "Addis Ababa, Ethiopia",
-    href: "https://maps.app.goo.gl/9ZqZLkms52D2gtVv5",
-    color: "#f59e0b",
-    bg: "#fffbeb",
-    border: "#fde68a",
-  },
-  {
-    icon: Github,
-    label: "GitHub",
-    value: "github.com/Robel-guesh",
-    href: "https://github.com/Robel-guesh",
-    color: "#0d2137",
-    bg: "#f8fafc",
-    border: "#e2e8f0",
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    value: "linkedin.com/in/robelguesh",
-    href: "https://www.linkedin.com/in/robelguesh/",
-     color: "#3b82f6",
-    bg: "#eff6ff",
-    border: "#bfdbfe",
-  },
-  
-];
+import { useState } from "react";
+import { Mail } from "lucide-react";
+import { usePortfolioData } from "../context/PortfolioContext";
+import { getIconComponent } from "../utils/iconMap";
+import { SectionAdminBar, InlineCardControls } from "./admin/SectionAdminBar";
+import { AdminModal } from "./admin/AdminModal";
+import { ContactEditor } from "./admin/SectionEditors";
+import { ColorPickerField, IconSelectField, TextField, swapArrayItems } from "./admin/AdminControls";
+import type { ContactData, ContactItem } from "../types/portfolio";
 
 export function Contact() {
+  const { data, updateSection, isAdminMode } = usePortfolioData();
+  const contactData = data.contact;
+
+  const [sectionModalOpen, setSectionModalOpen] = useState(false);
+  const [sectionDraft, setSectionDraft] = useState<ContactData>(contactData);
+
+  const [itemDraft, setItemDraft] = useState<ContactItem | null>(null);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const [isNewItem, setIsNewItem] = useState(false);
+
+  const openAddItem = () => {
+    setIsNewItem(true);
+    setEditingIndex(0);
+    setItemDraft({
+      icon: "Mail",
+      label: "",
+      value: "",
+      href: "https://",
+      color: "#16a34a",
+      bg: "#f0fdf4",
+      border: "#bbf7d0",
+    });
+  };
+
+  const openEditItem = (idx: number) => {
+    setIsNewItem(false);
+    setEditingIndex(idx);
+    setItemDraft({ ...contactData.contactItems[idx] });
+  };
+
+  const saveItem = () => {
+    if (!itemDraft) return;
+    if (isNewItem) {
+      updateSection("contact", {
+        ...contactData,
+        contactItems: [itemDraft, ...contactData.contactItems],
+      });
+    } else if (editingIndex !== null) {
+      const next = [...contactData.contactItems];
+      next[editingIndex] = itemDraft;
+      updateSection("contact", { ...contactData, contactItems: next });
+    }
+    setItemDraft(null);
+    setEditingIndex(null);
+  };
+
+  const deleteItem = (idx: number) => {
+    updateSection("contact", {
+      ...contactData,
+      contactItems: contactData.contactItems.filter((_, i) => i !== idx),
+    });
+  };
+
+  const swapItem = (idx: number, targetIdx: number) => {
+    updateSection("contact", {
+      ...contactData,
+      contactItems: swapArrayItems(contactData.contactItems, idx, targetIdx),
+    });
+  };
+
   return (
     <section id="contact" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionAdminBar
+          sectionKey="contact"
+          title="Contact Section"
+          addNewLabel="Add Contact"
+          onAddNew={openAddItem}
+          onEditSection={() => {
+            setSectionDraft(contactData);
+            setSectionModalOpen(true);
+          }}
+        />
+
         {/* Section Header */}
         <div className="text-center mb-14">
           <span className="inline-block text-[#16a34a] text-sm mb-2 tracking-widest uppercase" style={{ fontWeight: 600 }}>
-            Contact
+            {contactData.eyebrow}
           </span>
           <h2 className="text-[#0d2137]" style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 800 }}>
-            Get In Touch
+            {contactData.heading}
           </h2>
           <p className="mt-3 text-[#6b7280] max-w-xl mx-auto text-sm">
-            Available for freelance projects, full-time roles, and collaborations
+            {contactData.subheading}
           </p>
         </div>
 
@@ -70,54 +100,73 @@ export function Contact() {
           {/* Contact Cards */}
           <div className="flex flex-col gap-5">
             <div className="grid sm:grid-cols-2 gap-4">
-              {contactItems.map((item) => {
-                const Icon = item.icon;
+              {contactData.contactItems.map((item, idx) => {
+                const Icon = getIconComponent(item.icon, Mail);
                 return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target={item.label === "GitHub" || item.label === "Location" ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-4 bg-white rounded-2xl p-5 border shadow-sm hover:shadow-md transition-all duration-200 group"
+                  <div
+                    key={`${item.label}-${idx}`}
+                    className="bg-white rounded-2xl border shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col"
                     style={{ borderColor: item.border }}
                   >
-                    <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-                      style={{ background: item.bg }}
+                    {isAdminMode && (
+                      <InlineCardControls
+                        index={idx}
+                        total={contactData.contactItems.length}
+                        onEdit={() => openEditItem(idx)}
+                        onDelete={() => deleteItem(idx)}
+                        onSwap={(t) => swapItem(idx, t)}
+                      />
+                    )}
+                    <a
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      className="flex items-start gap-4 p-5 group flex-1"
                     >
-                      <Icon size={18} style={{ color: item.color }} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[#9ca3af] text-xs mb-0.5" style={{ fontWeight: 500 }}>
-                        {item.label}
-                      </p>
-                      <p
-                        className="text-sm break-all group-hover:underline"
-                        style={{ color: item.color, fontWeight: 600 }}
+                      <div
+                        className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                        style={{ background: item.bg }}
                       >
-                        {item.value}
-                      </p>
-                    </div>
-                  </a>
+                        <Icon size={18} style={{ color: item.color }} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[#9ca3af] text-xs mb-0.5" style={{ fontWeight: 500 }}>
+                          {item.label}
+                        </p>
+                        <p
+                          className="text-sm break-all group-hover:underline"
+                          style={{ color: item.color, fontWeight: 600 }}
+                        >
+                          {item.value}
+                        </p>
+                      </div>
+                    </a>
+                  </div>
                 );
               })}
             </div>
 
             {/* CTA Banner */}
-            <div className="bg-[#F9FFFB] rounded-3xl border-[#21a13a] border-2 p-6 text-white">
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700, lineHeight: 1.3 }} className="text-[#16a34a]">
-                Ready to build something great together?
+            <div
+              className="rounded-3xl border-2 p-6 text-white"
+              style={{
+                backgroundColor: contactData.ctaBanner.bg,
+                borderColor: contactData.ctaBanner.borderColor,
+              }}
+            >
+              <h3 style={{ fontSize: "1.1rem", fontWeight: 700, lineHeight: 1.3, color: contactData.ctaBanner.textColor }}>
+                {contactData.ctaBanner.title}
               </h3>
-              <p className="text-[#16a34a] text-sm mt-2 mb-5">
-                Let's discuss your project and see how I can help you ship faster.
+              <p className="text-sm mt-2 mb-5" style={{ color: contactData.ctaBanner.textColor }}>
+                {contactData.ctaBanner.description}
               </p>
               <a
-                href="mailto:robelguesh21@gmail.com"
-                className="inline-flex items-center gap-2 bg-[#21a13a] hover:bg-[#15803d] text-white px-5 py-2.5 rounded-xl text-sm transition-colors"
-                style={{ fontWeight: 600 }}
+                href={contactData.ctaBanner.buttonHref}
+                className="inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-xl text-sm transition-opacity hover:opacity-90"
+                style={{ fontWeight: 600, backgroundColor: contactData.ctaBanner.buttonBg }}
               >
                 <Mail size={15} />
-                Send Me an Email
+                {contactData.ctaBanner.buttonLabel}
               </a>
             </div>
           </div>
@@ -125,18 +174,87 @@ export function Contact() {
           {/* Google Map */}
           <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm h-[420px] lg:h-auto">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.689228594507!2d38.77993727479332!3d9.000716691059477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b854911e34aa3%3A0xaca58d1aacca2af!2sNiyat%20Consultancy!5e0!3m2!1sen!2set!4v1772697184475!5m2!1sen!2set"
+              src={contactData.mapEmbedUrl}
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: "420px" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Niyat Consultancy Location"
+              title={contactData.mapTitle}
             />
           </div>
         </div>
       </div>
+
+      {isAdminMode && itemDraft && (
+        <AdminModal
+          open={Boolean(itemDraft)}
+          title={isNewItem ? "Add Contact Card" : `Edit "${itemDraft.label || "Contact"}"`}
+          subtitle="Updates src/data/contact.json"
+          onClose={() => setItemDraft(null)}
+          onSave={saveItem}
+          saveLabel={isNewItem ? "Create Contact" : "Save Contact"}
+        >
+          <div className="grid sm:grid-cols-2 gap-3">
+            <IconSelectField
+              label="Icon"
+              value={itemDraft.icon}
+              onChange={(v) => setItemDraft({ ...itemDraft, icon: v })}
+            />
+            <TextField
+              label="Label"
+              value={itemDraft.label}
+              placeholder="e.g. Telegram"
+              onChange={(v) => setItemDraft({ ...itemDraft, label: v })}
+            />
+            <TextField
+              label="Display Value"
+              value={itemDraft.value}
+              placeholder="e.g. @robelguesh"
+              onChange={(v) => setItemDraft({ ...itemDraft, value: v })}
+            />
+            <TextField
+              label="Link (href)"
+              value={itemDraft.href}
+              placeholder="https://..."
+              onChange={(v) => setItemDraft({ ...itemDraft, href: v })}
+            />
+          </div>
+          <div className="grid sm:grid-cols-3 gap-3">
+            <ColorPickerField
+              label="Accent Color"
+              value={itemDraft.color}
+              onChange={(v) => setItemDraft({ ...itemDraft, color: v })}
+            />
+            <ColorPickerField
+              label="Background Color"
+              value={itemDraft.bg}
+              onChange={(v) => setItemDraft({ ...itemDraft, bg: v })}
+            />
+            <ColorPickerField
+              label="Border Color"
+              value={itemDraft.border}
+              onChange={(v) => setItemDraft({ ...itemDraft, border: v })}
+            />
+          </div>
+        </AdminModal>
+      )}
+
+      {isAdminMode && (
+        <AdminModal
+          open={sectionModalOpen}
+          title="Edit Contact Section"
+          subtitle="Updates src/data/contact.json"
+          onClose={() => setSectionModalOpen(false)}
+          onSave={() => {
+            updateSection("contact", sectionDraft);
+            setSectionModalOpen(false);
+          }}
+        >
+          <ContactEditor value={sectionDraft} onChange={setSectionDraft} />
+        </AdminModal>
+      )}
     </section>
   );
 }

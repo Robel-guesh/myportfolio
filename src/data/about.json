@@ -1,0 +1,40 @@
+{
+  "eyebrow": "let me tell you a bit",
+  "heading": "about Robel",
+  "subheading": "I am software developer who builds real solutions for real-world problems using modern technology",
+  "avatar": "/robel.png",
+  "name": "Robel Guesh Tsehaye",
+  "role": "Full-Stack web and mobile app developer",
+  "location": "Addis Ababa, Ethiopia",
+  "email": "robelguesh21@gmail.com",
+  "description": "Information Technology graduate from Mekelle University with strong experience in software development, backend engineering, and UI/UX design using modern tools such as Node.js, React, Flutter, and Python.",
+  "education": {
+    "label": "Education",
+    "institution": "Mekelle Institute of Technology – Mekelle University",
+    "degree": "BSc in Information Technology",
+    "gpa": "3.81",
+    "honors": "· Graduated with Distinction"
+  },
+  "quickStats": [
+    {
+      "label": "Projects",
+      "value": "15+",
+      "color": "#16a34a"
+    },
+    {
+      "label": "Mobile Apps",
+      "value": "5+",
+      "color": "#0d2137"
+    },
+    {
+      "label": "Years of Study",
+      "value": "5 Yrs",
+      "color": "#0d2137"
+    },
+    {
+      "label": "Technologies",
+      "value": "8+",
+      "color": "#16a34a"
+    }
+  ]
+}

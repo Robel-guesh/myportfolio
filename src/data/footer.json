@@ -1,0 +1,33 @@
+{
+  "logo": "/robel.png",
+  "tagline": "Full-Stack Developer specializing in Node.js, React, and Flutter. Building scalable, modern software.",
+  "backgroundColor": "#0d2137",
+  "accentColor": "#16a34a",
+  "navTitle": "Navigation",
+  "navLinks": [
+    { "label": "Home", "id": "home" },
+    { "label": "About", "id": "about" },
+    { "label": "Skills", "id": "skills" },
+    { "label": "Projects", "id": "projects" },
+    { "label": "Experience", "id": "experience" },
+    { "label": "Contact", "id": "contact" }
+  ],
+  "connectTitle": "Connect",
+  "connectLinks": [
+    {
+      "icon": "Github",
+      "label": "GitHub",
+      "href": "https://github.com/Robel-guesh/",
+      "external": true
+    },
+    {
+      "icon": "Mail",
+      "label": "robelguesh21@gmail.com",
+      "href": "mailto:robelguesh21@gmail.com",
+      "external": false
+    }
+  ],
+  "copyrightName": "Robel Guesh Tsehaye",
+  "copyrightSuffix": "All rights reserved.",
+  "backToTopLabel": "Back to top"
+}

@@ -1,0 +1,125 @@
+{
+  "eyebrow": "Experience",
+  "heading": "Work History",
+  "subheading": "Real-world experience building production software for companies",
+  "experiences": [
+    {
+      "id": 4,
+      "company": "ZezMe",
+      "role": "Full stack Developer",
+      "period": "2026 – Present",
+      "icon": "Cpu",
+      "color": "#16a34a",
+      "bg": "#f0fdf4",
+      "border": "#bbf7d0",
+      "description": "Building a location-based social platform end to end: Flutter mobile app, REST API, and MySQL database, with the backend deployed on Railway.\nImplementing [real features: profiles, connections, moments feed, gifts, etc.].",
+      "tags": [
+        "Flutter",
+        "Node"
+      ],
+      "projects": [
+        {
+          "name": "ZeZMe chat app",
+          "link": "AppStore.com",
+          "category": "mobile"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "company": "IC Software Solutions PLC",
+      "role": "Software Developer",
+      "period": "Jan 2024 – Aug 2025",
+      "icon": "Briefcase",
+      "color": "#9900cc",
+      "bg": "#f5f3ff",
+      "border": "#bbf7d0",
+      "description": "Developed IC School Management System using React, Express.js and MongoDB. Handled student registration, scheduling, attendance tracking, and payment management.",
+      "tags": [
+        "React",
+        "Express.js",
+        "MongoDB",
+        "Node.js"
+      ],
+      "projects": []
+    },
+    {
+      "id": 2,
+      "company": "Lul Soft",
+      "role": "Software Developer",
+      "period": "Aug 2024 – Aug 2025",
+      "icon": "Globe",
+      "color": "#16a34a",
+      "bg": "#f0fdf4",
+      "border": "#bfdbfe",
+      "description": "Worked on multiple client web projects, delivering modern, responsive websites and web applications for businesses across various industries.",
+      "tags": [
+        "React",
+        "Node.js",
+        "Web Development"
+      ],
+      "projects": [
+        {
+          "name": "drtesfadermatologyclinic.com",
+          "link": "https://drtesfadermatologyclinic.com",
+          "category": "website"
+        },
+        {
+          "name": "lulsoft.com",
+          "link": "https://lulsoft.com",
+          "category": "website"
+        },
+        {
+          "name": "sundentalclinicmekelle.com",
+          "link": "https://sundentalclinicmekelle.com",
+          "category": "website"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "company": "Niyat Consultancy",
+      "role": "Mobile App Developer",
+      "period": "Sep 2025 – Present",
+      "icon": "Smartphone",
+      "color": "#3b82f6",
+      "bg": "#eff6ff",
+      "border": "#ddd6fe",
+      "description": "Developing mobile applications using Flutter for logistics and transportation industry clients. Built a truck logistics mobile app and a ride hailing application.",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Mobile",
+        "iOS",
+        "Android"
+      ],
+      "projects": [
+        {
+          "name": "Truck logistics  mobile Supper application",
+          "link": "https://play.google.com/store/apps/details?id=com.trucksload.logistics",
+          "category": "mobile"
+        },
+        {
+          "name": "Truck logistics mobile Driver application",
+          "link": "https://play.google.com/store/apps/details?id=com.trucksload.driver",
+          "category": "mobile"
+        },
+        {
+          "name": "Wanza Express Customer application",
+          "link": "https://play.google.com/store/apps/details?id=com.courier.wanza",
+          "category": "mobile"
+        },
+        {
+          "name": "Axumtite Ride hailing application",
+          "link": "https://play.google.com/store/apps/details?id=com.axumite.partner",
+          "category": "mobile"
+        },
+        {
+          "name": "Niyat Consultancy Website",
+          "link": "https://niyatconsultancy.com",
+          "category": "website"
+        }
+      ]
+    }
+  ]
+}
