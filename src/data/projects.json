@@ -64,7 +64,7 @@
       "category": "mobile",
       "link": "https://play.google.com/store/apps/details?id=com.axumite.partner",
       "playStoreLink": "https://play.google.com/store/apps/details?id=com.axumite.partner",
-      "appStoreLink": "",
+      "appStoreLink": "https://apps.apple.com/ke/app/axumite/id6800843895",
       "githubLink": "",
       "hasLink": true,
       "accent": "#3b82f6",
@@ -237,6 +237,44 @@
       "hasLink": false,
       "accent": "#00DF3F",
       "accentBg": "#f7feff"
+    },
+    {
+      "id": 13,
+      "title": "Teddy Zion Tours and Travel",
+      "description": "Built and deployed a full-stack tourism platform for an Ethiopian expedition operator, presenting tours from 1 to 12 days across Danakil, Tigray, Simien, and Omo Valley. Implemented multilingual support in 6+ languages, an online booking system, live weather conditions for tour destinations, an admin panel for managing tours, content, and bookings, and SEO/Open Graph optimization.",
+      "image": "/hero.png",
+      "tags": [
+        "React",
+        "Express.js",
+        "MySQL",
+        "YegaraHost"
+      ],
+      "category": "website",
+      "link": "https://teddyziontours.abnerguesthouse.com",
+      "githubLink": "",
+      "hasLink": true,
+      "accent": "#16a34a",
+      "accentBg": "#f0fdf4"
+    },
+    {
+      "id": 14,
+      "title": "ZeZMe Social Media Platform (In Development)",
+      "description": "Building a location-based social platform end to end: Flutter mobile app, REST API, and MySQL database, with the backend deployed on Railway. Implementing real features including profiles, connections, moments feed, and gifts.",
+      "image": "/hero.png",
+      "tags": [
+        "Flutter",
+        "Express.js",
+        "MySQL",
+        "Railway"
+      ],
+      "category": "mobile",
+      "link": "",
+      "playStoreLink": "",
+      "appStoreLink": "",
+      "githubLink": "",
+      "hasLink": false,
+      "accent": "#8b5cf6",
+      "accentBg": "#f5f3ff"
     }
   ]
 }

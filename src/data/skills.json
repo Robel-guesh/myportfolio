@@ -19,7 +19,7 @@
       "color": "#16a34a",
       "bg": "#f0fdf4",
       "border": "#bbf7d0",
-      "skills": ["Node.js", "Express.js"]
+      "skills": ["Node.js", "Express.js", ".NET"]
     },
     {
       "id": "mobile",
@@ -46,7 +46,7 @@
       "color": "#ef4444",
       "bg": "#fef2f2",
       "border": "#fecaca",
-      "skills": ["Git", "GitHub", "GitLab", "Figma"]
+      "skills": ["Git", "GitHub", "GitLab", "Figma", "JIRA"]
     },
     {
       "id": "programming",

@@ -200,19 +200,19 @@ export function HeroEditor({
       </SectionCard>
 
       <SectionCard title="Hero Images & Floating Cards">
-        <div className="grid sm:grid-cols-3 gap-4">
-          <TextField
-            label="Main Image URL"
+        <div className="flex flex-col gap-4">
+          <ImageUploadField
+            label="Main Image (Upload Photo or Image URL)"
             value={value.images.main}
             onChange={(v) => onChange({ ...value, images: { ...value.images, main: v } })}
           />
-          <TextField
-            label="Top-Left Image URL"
+          <ImageUploadField
+            label="Top-Left Image (Upload Photo or Image URL)"
             value={value.images.topLeft}
             onChange={(v) => onChange({ ...value, images: { ...value.images, topLeft: v } })}
           />
-          <TextField
-            label="Bottom-Right Image URL"
+          <ImageUploadField
+            label="Bottom-Right Image (Upload Photo or Image URL)"
             value={value.images.bottomRight}
             onChange={(v) => onChange({ ...value, images: { ...value.images, bottomRight: v } })}
           />
